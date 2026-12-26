@@ -15,6 +15,11 @@
 	<rule ref="WordPress-Extra"/>
 	<rule ref="WordPress.Security"/>
 
+	<!-- False positive: WordPress itself requires the name "<script>.asset.php" for a block.json "file:" script. -->
+	<rule ref="WordPress.Files.FileName.NotHyphenatedLowercase">
+		<exclude-pattern>/block/editor\.asset\.php$</exclude-pattern>
+	</rule>
+
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
