@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<ruleset name="Crossly">
+	<description>WordPress Coding Standards for the Crossly plugin.</description>
+
+	<file>.</file>
+	<exclude-pattern>/build/*</exclude-pattern>
+	<exclude-pattern>/vendor/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<config name="minimum_wp_version" value="6.3"/>
+
+	<rule ref="WordPress-Extra"/>
+	<rule ref="WordPress.Security"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="crossly"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="crossly"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

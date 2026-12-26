@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: PHP ${{ matrix.php }} syntax
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.3']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - name: php -l on every PHP file
+        run: |
+          status=0
+          while IFS= read -r -d '' file; do
+            php -l "$file" || status=1
+          done < <(find . -name '*.php' -not -path './vendor/*' -not -path './build/*' -print0)
+          exit $status
+
+  phpcs:
+    name: WordPress Coding Standards
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer
+      - name: Install WPCS
+        run: |
+          composer global config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require --no-interaction wp-coding-standards/wpcs:^3
+          echo "$(composer global config bin-dir --absolute)" >> "$GITHUB_PATH"
+      - name: phpcs (ruleset phpcs.xml.dist)
+        run: phpcs
+      - name: Show the fixes phpcbf would make
+        if: failure()
+        run: phpcs --report=diff || true
+
+  plugin-check:
+    name: Plugin Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the plugin folder exactly as it ships
+        run: |
+          mkdir -p build/crossly
+          rsync -a --exclude-from=.distignore ./ build/crossly/
+          find build/crossly -type f | sort
+      - uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: ./build/crossly
+          slug: crossly

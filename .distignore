@@ -1,0 +1,15 @@
+# Not part of the plugin zip. Read by rsync --exclude-from in the workflows.
+/.git
+/.github
+/.gitattributes
+/.gitignore
+/.distignore
+/phpcs.xml.dist
+/build
+/tests
+/vendor
+/node_modules
+/composer.json
+/composer.lock
+/README.md
+*.zip
