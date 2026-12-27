@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name:       Crossly
- * Plugin URI:        https://crossly.net
+ * Plugin URI:        https://github.com/crossly-dev/crossly-wordpress
  * Description:       Show your Crossly listings on your WordPress site and let visitors buy them. A block (works in block widget areas too) and two shortcodes.
- * Version:           0.2.1
+ * Version:           0.2.2
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            Crossly
@@ -49,7 +49,7 @@
 
 defined( 'ABSPATH' ) || exit; // Loaded directly. Nothing here should run outside WordPress.
 
-define( 'CROSSLY_VERSION', '0.2.1' );
+define( 'CROSSLY_VERSION', '0.2.2' );
 define( 'CROSSLY_EMBED_SRC', 'https://crossly.net/embed.js' );
 define( 'CROSSLY_OPTION_KEY', 'crossly_publishable_key' );
 define( 'CROSSLY_KEY_PREFIX', 'crossly_pk_' );
