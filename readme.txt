@@ -4,7 +4,7 @@ Tags: shop, ecommerce, store, catalog, reselling
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2.2
+Stable tag: 0.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -96,6 +96,9 @@ Crossly script.
 See the "External services" section of this readme.
 
 == Changelog ==
+
+= 0.2.3 =
+* The plugin page link now points to the Crossly website.
 
 = 0.2.2 =
 * The plugin page link now points to the plugin itself.

@@ -2,7 +2,7 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "crossly/catalog",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "title": "Crossly Catalog",
   "category": "widgets",
   "icon": "grid-view",
