@@ -1,0 +1,43 @@
+name: Publish to WordPress.org
+
+# Sends a tagged version to the WordPress.org plugin directory (SVN trunk + tags/<version>), with the directory's
+# icon and banner from .wordpress-org/. Run it by hand for a tag that already exists; it needs the repository secrets
+# SVN_USERNAME and SVN_PASSWORD (the SVN password is set on the WordPress.org profile, it is not the login password).
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to publish, for example v0.2.2'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag }}
+          # the directory assets and .distignore come from the default branch, so an older tag can be published
+      - uses: actions/checkout@v7
+        with:
+          path: _main
+      - name: Use the current directory assets and ignore list
+        run: |
+          rm -rf .wordpress-org && cp -r _main/.wordpress-org .wordpress-org
+          cp _main/.distignore .distignore
+          rm -rf _main
+      - name: The tag must match the plugin version
+        run: |
+          tag="${{ inputs.tag }}"; tag="${tag#v}"
+          test "$tag" = "$(sed -n 's/^ \* Version: *//p' crossly.php | tr -d '[:space:]')"
+          test "$tag" = "$(sed -n 's/^Stable tag: *//p' readme.txt | tr -d '[:space:]')"
+          echo "VERSION=$tag" >> "$GITHUB_ENV"
+      - uses: 10up/action-wordpress-plugin-deploy@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: crossly
+          VERSION: ${{ env.VERSION }}
